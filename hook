@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+image=/run/live/medium/dim/desktop.sfs
+conf=/etc/calamares/modules/unpackfs.conf
+unsquashfs -f -no-progress -d / "$image"
+if [ -f "$conf" ] && ! grep -q 'desktop.sfs' "$conf"; then
+cat >> "$conf" <<'END'
+
+    -   source: "/run/live/medium/dim/desktop.sfs"
+        sourcefs: "squashfs"
+        destination: ""
+END
+fi

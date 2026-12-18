@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DimLinux
+Comment=Приложения и диагностика
+Exec=/usr/bin/dim
+Icon=computer
+Categories=System;Utility;
+Terminal=false
